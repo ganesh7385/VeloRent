@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent - Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">VeloRent</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="bike.html">Bikes</a>
+            <a href="rentals.html">My Rentals</a>
+            <a href="contact.html">Contact</a>
+            <a href="aboutus.html">About us</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="faq.html">faq</a>
+        </div>
+    </nav>
+
+   <!-- JavaScript to Highlight Current Page -->
+<script>
+    // Get all nav links
+    const navLinks = document.querySelectorAll('.nav-link');
+    // Get the current page URL
+    const currentPage = window.location.pathname.split('/').pop();
+
+    // Loop through nav links to find the one that matches
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+            link.classList.add('text-warning'); // Add highlight class
+        } else {
+            link.classList.remove('text-warning'); // Ensure others are not highlighted
+        }
+    });
+</script>
+
+    <!-- Main Content -->
+    <main>
+        <section class="reviews-container">
+            <div class="latest-reviews">
+                <h2>Latest Reviews</h2>
+                <div id="review-list"></div>
+                <button class="show-all" onclick="openReviewsSlide()">See All Reviews</button>
+            </div>
+
+            <div class="submit-review-section">
+                <h2>Submit Your Review</h2>
+                <form id="reviewForm">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <textarea id="reviewText" name="review" placeholder="Write your review" required></textarea>
+                    <div class="star-rating">
+                        <span class="star" data-value="1">☆</span>
+                        <span class="star" data-value="2">☆</span>
+                        <span class="star" data-value="3">☆</span>
+                        <span class="star" data-value="4">☆</span>
+                        <span class="star" data-value="5">☆</span>
+                    </div>
+                    <button type="submit">Submit Review</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- All Reviews Sliding Section -->
+        <div id="reviewsSlide" class="reviews-slide">
+            <div class="reviews-slide-content">
+                <h2>All Reviews</h2>
+                <div id="all-reviews-list"></div>
+                <button onclick="closeReviewsSlide()">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>VeloRent</h4>
+                <p>Making urban mobility accessible and affordable</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: info@velorent.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="reviews.js" defer></script>
+</body>
+</html>

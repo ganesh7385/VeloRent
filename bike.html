@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent - Our Bikes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Bikes Section */
+        .bikes {
+            padding: 7rem 2rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .bikes h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .bikes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bike-card {
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .bike-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .bike-info {
+            padding: 1.5rem;
+        }
+
+        .bike-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .bike-info p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .bike-info ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .bike-info ul li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .bike-info ul li i {
+            margin-right: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .rent-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .rent-button:hover {
+            background: #c0392b;
+        }
+
+        /* Footer */
+footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 3rem 2rem;
+    margin-top: 5rem;
+    text-align: center; /* Center the text */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items horizontally */
+    gap: 2rem;
+}
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .bikes {
+                padding-top: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Navigation -->
+   <nav class="navbar">
+    <div class="logo">VeloRent</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bike.html">Bikes</a>
+        <a href="rentals.html">My Rentals</a>
+        <a href="contact.html">Contact</a>
+        <a href="aboutus.html">About us</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="faq.html">faq</a>
+    </div>
+</nav>
+
+    <!-- Bikes Section -->
+<section class="bikes">
+    <h2>Our Bike Collection</h2>
+    <div class="bikes-grid">
+        <!-- Bike 1 -->
+        <div class="bike-card">
+            <img src="Royal Enfield Classic 350.webp" alt="Royal Enfield Classic 350">
+            <div class="bike-info">
+                <h3>Royal Enfield Classic 350</h3>
+                <p>₹799/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>350cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Retro Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Comfortable Ride</li>
+                </ul>
+                <a href="rent.html?bike=Royal%20Enfield%20Classic%20350&price=799&features=350cc%20Engine%2C%20Retro%20Design%2C%20Comfortable%20Ride" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 2 -->
+        <div class="bike-card">
+            <img src="Bajaj Pulsar NS200.webp" alt="Bajaj Pulsar NS200">
+            <div class="bike-info">
+                <h3>Bajaj Pulsar NS200</h3>
+                <p>₹699/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>200cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Sporty Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>6-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=Bajaj%20Pulsar%20NS200&price=699&features=200cc%20Engine%2C%20Sporty%20Design%2C%206-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 3 -->
+        <div class="bike-card">
+            <img src="TVS Apache RTR 160.webp" alt="TVS Apache RTR 160">
+            <div class="bike-info">
+                <h3>TVS Apache RTR 160</h3>
+                <p>₹599/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>160cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Racing DNA</li>
+                    <li><i class="fas fa-tachometer-alt"></i>5-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=TVS%20Apache%20RTR%20160&price=599&features=160cc%20Engine%2C%20Racing%20DNA%2C%205-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 4 -->
+        <div class="bike-card">
+            <img src="Hero Splendor Plus.jpg" alt="Hero Splendor Plus">
+            <div class="bike-info">
+                <h3>Hero Splendor Plus</h3>
+                <p>₹299/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>97.2cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Fuel Efficient</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Comfortable for City Rides</li>
+                </ul>
+                <a href="rent.html?bike=Hero%20Splendor%20Plus&price=299&features=97.2cc%20Engine%2C%20Fuel%20Efficient%2C%20Comfortable%20for%20City%20Rides" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 5 -->
+        <div class="bike-card">
+            <img src="Honda Activa 6G.webp" alt="Honda Activa 6G">
+            <div class="bike-info">
+                <h3>Honda Activa 6G</h3>
+                <p>₹349/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>109.51cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Automatic Scooter</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Great Mileage</li>
+                </ul>
+                <a href="rent.html?bike=Honda%20Activa%206G&price=349&features=109.51cc%20Engine%2C%20Automatic%20Scooter%2C%20Great%20Mileage" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 6 -->
+        <div class="bike-card">
+            <img src="Yamaha MT-15 V2.webp" alt="Yamaha MT-15 V2">
+            <div class="bike-info">
+                <h3>Yamaha MT-15 V2</h3>
+                <p>₹899/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>155cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Sporty Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>6-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=Yamaha%20MT-15%20V2&price=899&features=155cc%20Engine%2C%20Sporty%20Design%2C%206-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 7 -->
+        <div class="bike-card">
+            <img src="KTM Duke 200.webp"KTM Duke 200">
+            <div class="bike-info">
+                <h3>KTM Duke 200</h3>
+                <p>₹799/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>199.5cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Aggressive Styling</li>
+                    <li><i class="fas fa-tachometer-alt"></i>6-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=KTM%20Duke%20200&price=799&features=199.5cc%20Engine%2C%20Aggressive%20Styling%2C%206-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 8 -->
+        <div class="bike-card">
+            <img src="Suzuki Access 125.jpg" alt="Suzuki Access 125">
+            <div class="bike-info">
+                <h3>Suzuki Access 125</h3>
+                <p>₹399/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>124cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Automatic Scooter</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Great Mileage</li>
+                </ul>
+                <a href="rent.html?bike=Suzuki%20Access%20125&price=399&features=124cc%20Engine%2C%20Automatic%20Scooter%2C%20Great%20Mileage" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 9 -->
+        <div class="bike-card">
+            <img src="Royal Enfield Himalayan.webp" alt="Royal Enfield Himalayan">
+            <div class="bike-info">
+                <h3>Royal Enfield Himalayan</h3>
+                <p>₹999/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>411cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Adventure Tourer</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Long-Range Fuel Tank</li>
+                </ul>
+                <a href="rent.html?bike=Royal%20Enfield%20Himalayan&price=999&features=411cc%20Engine%2C%20Adventure%20Tourer%2C%20Long-Range%20Fuel%20Tank" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 10 -->
+        <div class="bike-card">
+            <img src="Bajaj Dominar 400.webp" alt="Bajaj Dominar 400">
+            <div class="bike-info">
+                <h3>Bajaj Dominar 400</h3>
+                <p>₹1099/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>373.3cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Powerful Performance</li>
+                    <li><i class="fas fa-tachometer-alt"></i>6-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=Bajaj%20Dominar%20400&price=1099&features=373.3cc%20Engine%2C%20Powerful%20Performance%2C%206-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 11 -->
+        <div class="bike-card">
+            <img src="Hero Xtreme 160R.webp" alt="Hero Xtreme 160R">
+            <div class="bike-info">
+                <h3>Hero Xtreme 160R</h3>
+                <p>₹599/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>163cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Sporty Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>5-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=Hero%20Xtreme%20160R&price=599&features=163cc%20Engine%2C%20Sporty%20Design%2C%205-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 12 -->
+        <div class="bike-card">
+            <img src="TVS Jupiter.webp" alt="TVS Jupiter">
+            <div class="bike-info">
+                <h3>TVS Jupiter</h3>
+                <p>₹349/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>109.7cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Automatic Scooter</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Great Mileage</li>
+                </ul>
+                <a href="rent.html?bike=TVS%20Jupiter&price=349&features=109.7cc%20Engine%2C%20Automatic%20Scooter%2C%20Great%20Mileage" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 13 -->
+        <div class="bike-card">
+            <img src="Royal Enfield Bullet 350.jpg" alt="Royal Enfield Bullet 350">
+            <div class="bike-info">
+                <h3>Royal Enfield Bullet 350</h3>
+                <p>₹799/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>346cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Classic Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Thumping Exhaust</li>
+                </ul>
+                <a href="rent.html?bike=Royal%20Enfield%20Bullet%20350&price=799&features=346cc%20Engine%2C%20Classic%20Design%2C%20Thumping%20Exhaust" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 14 -->
+        <div class="bike-card">
+            <img src="Bajaj Avenger Street 160.jpg" alt="Bajaj Avenger Street 160">
+            <div class="bike-info">
+                <h3>Bajaj Avenger Street 160</h3>
+                <p>₹699/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>160cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Cruiser Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Comfortable Ride</li>
+                </ul>
+                <a href="rent.html?bike=Bajaj%20Avenger%20Street%20160&price=699&features=160cc%20Engine%2C%20Cruiser%20Design%2C%20Comfortable%20Ride" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 15 -->
+        <div class="bike-card">
+            <img src="Yamaha R15 V4.webp" alt="Yamaha R15 V4">
+            <div class="bike-info">
+                <h3>Yamaha R15 V4</h3>
+                <p>₹999/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>155cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Sporty Design</li>
+                    <li><i class="fas fa-tachometer-alt"></i>6-Speed Gearbox</li>
+                </ul>
+                <a href="rent.html?bike=Yamaha%20R15%20V4&price=999&features=155cc%20Engine%2C%20Sporty%20Design%2C%206-Speed%20Gearbox" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 16 -->
+        <div class="bike-card">
+            <img src="Hero Passion Pro.webp" alt="Hero Passion Pro">
+            <div class="bike-info">
+                <h3>Hero Passion Pro</h3>
+                <p>₹299/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>110cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Fuel Efficient</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Comfortable for City Rides</li>
+                </ul>
+                <a href="rent.html?bike=Hero%20Passion%20Pro&price=299&features=110cc%20Engine%2C%20Fuel%20Efficient%2C%20Comfortable%20for%20City%20Rides" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 17 -->
+        <div class="bike-card">
+            <img src="TVS NTORQ 125.webp" alt="TVS NTORQ 125">
+            <div class="bike-info">
+                <h3>TVS NTORQ 125</h3>
+                <p>₹399/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>124.8cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Sporty Scooter</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Great Mileage</li>
+                </ul>
+                <a href="rent.html?bike=TVS%20NTORQ%20125&price=399&features=124.8cc%20Engine%2C%20Sporty%20Scooter%2C%20Great%20Mileage" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 18 -->
+        <div class="bike-card">
+            <img src="Royal Enfield Meteor 350.webp" alt="Royal Enfield Meteor 350">
+            <div class="bike-info">
+                <h3>Royal Enfield Meteor 350</h3>
+                <p>₹899/day</p>
+                <ul>
+                    <li><i class="fas fa-cogs"></i>349cc Engine</li>
+                    <li><i class="fas fa-shield-alt"></i>Modern Classic</li>
+                    <li><i class="fas fa-tachometer-alt"></i>Comfortable Ride</li>
+                </ul>
+                <a href="rent.html?bike=Royal%20Enfield%20Meteor%20350&price=899&features=349cc%20Engine%2C%20Modern%20Classic%2C%20Comfortable%20Ride" class="rent-button">Rent Now</a>
+            </div>
+        </div>
+
+        <!-- Bike 19 -->
+<div class="bike-card">
+    <img src="Bajaj Pulsar.jpg" alt="Bajaj Pulsar">
+    <div class="bike-info">
+        <h3>Bajaj Pulsar</h3>
+        <p>₹500/day</p>
+        <ul>
+            <li><i class="fas fa-cogs"></i>150cc Engine</li>
+            <li><i class="fas fa-shield-alt"></i>Sporty Design</li>
+            <li><i class="fas fa-tachometer-alt"></i>Fuel Efficient</li>
+        </ul>
+        <a href="rent.html?bike=Bajaj%20Pulsar&price=500&features=150cc%20Engine%2C%20Sporty%20Design%2C%20Fuel%20Efficient" class="rent-button">Rent Now</a>
+    </div>
+</div>
+
+<!-- Bike 20 -->
+<div class="bike-card">
+    <img src="Hero HF Deluxe.avif" alt="Hero HF Deluxe">
+    <div class="bike-info">
+        <h3>Hero HF Deluxe</h3>
+        <p>₹300/day</p>
+        <ul>
+            <li><i class="fas fa-cogs"></i>97.2cc Engine</li>
+            <li><i class="fas fa-shield-alt"></i>Commuter Bike</li>
+            <li><i class="fas fa-tachometer-alt"></i>Affordable and Efficient</li>
+        </ul>
+        <a href="rent.html?bike=Hero%20HF%20Deluxe&price=300&features=97.2cc%20Engine%2C%20Commuter%20Bike%2C%20Affordable%20and%20Efficient" class="rent-button">Rent Now</a>
+    </div>
+</div>
+
+<!-- Bike 21 -->
+<div class="bike-card">
+    <img src="Bajaj Platina.webp" alt="Bajaj Platina">
+    <div class="bike-info">
+        <h3>Bajaj Platina</h3>
+        <p>₹350/day</p>
+        <ul>
+            <li><i class="fas fa-cogs"></i>102cc Engine</li>
+            <li><i class="fas fa-shield-alt"></i>Comfortable and Fuel Efficient</li>
+            <li><i class="fas fa-tachometer-alt"></i>Low Maintenance</li>
+        </ul>
+        <a href="rent.html?bike=Bajaj%20Platina&price=350&features=102cc%20Engine%2C%20Comfortable%20and%20Fuel%20Efficient%2C%20Low%20Maintenance" class="rent-button">Rent Now</a>
+    </div>
+</div>
+
+    </div>
+
+
+</section>
+
+
+    <!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 VeloRent. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

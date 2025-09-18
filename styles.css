@@ -1,0 +1,127 @@
+/* Body and Background */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* Navbar */
+nav {
+    background-color: #28a745;
+    border-bottom: 2px solid #28a745;
+    animation: fadeIn 2s ease-out;
+}
+
+.navbar-brand {
+    color: white !important;
+}
+
+.navbar-nav .nav-link {
+    color: white;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #116404; /* Dark green on hover */
+}
+
+/* Hero Section */
+.container {
+    margin-top: 50px;
+    animation: fadeIn 2s ease-out;
+}
+
+.hero-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: slideUp 2s ease-out;
+}
+
+.hero-content h2 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.hero-content .text-muted {
+    font-size: 16px;
+}
+
+.form-control {
+    border-radius: 5px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* How to Book Section */
+.how-to-book h3 {
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.how-to-book h5 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.how-to-book p {
+    font-size: 16px;
+    color: #6c757d;
+}
+
+.how-to-book .mb-3 {
+    margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+    background-color: #2ecc71 !important; /* Parrot Green */
+    padding: 8px 0 !important; /* Adjusted padding for smaller footer */
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1) !important;
+    text-align: center !important;
+    animation: fadeIn 2s ease-out;
+}
+
+footer p {
+    color: white !important; /* White text */
+    font-size: 14px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Keyframes for Animation */
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

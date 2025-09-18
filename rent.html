@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent - Rent a Bike</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+        }
+    
+        body {
+            line-height: 1.6;
+            background: #f9f9f9;
+        }
+    
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+    
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+    
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+    
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+    
+        /* Rental Form Section */
+        .rental-form-section {
+            padding: 7rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    
+        .rental-form-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+    
+        .rental-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+    
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+    
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+    
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+    
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+    
+        .form-group .half-width {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+    
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+    
+        .submit-button:hover {
+            background: #c0392b;
+        }
+    
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+    
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+    
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+    
+            .rental-form-section {
+                padding-top: 5rem;
+            }
+    
+            .form-group .half-width {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Navigation -->
+   <nav class="navbar">
+    <div class="logo">VeloRent</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bike.html">Bikes</a>
+        <a href="rentals.html">My Rentals</a>
+        <a href="contact.html">Contact</a>
+        <a href="aboutus.html">About us</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="faq.html">faq</a>
+    </div>
+</nav>
+
+    <!-- Rental Form Section -->
+    <section class="rental-form-section">
+        <h2>Rent a Bike</h2>
+        <div class="rental-form">
+            <form id="rentalForm">
+                <!-- Bike Details (Auto-Filled) -->
+                <input type="hidden" id="bike" name="bike">
+                <input type="hidden" id="price" name="price">
+                <input type="hidden" id="features" name="features">
+
+                <!-- Pickup and Return Dates -->
+                <div class="form-group half-width">
+                    <div>
+                        <label for="pickup-date">Pickup Date</label>
+                        <input type="date" id="pickup-date" name="pickup-date" required>
+                    </div>
+                    <div>
+                        <label for="return-date">Return Date</label>
+                        <input type="date" id="return-date" name="return-date" required>
+                    </div>
+                </div>
+
+                <!-- User Details -->
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group half-width">
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" placeholder="Enter your delivery address" required></textarea>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                    <label for="payment">Payment Method</label>
+                    <select id="payment" name="payment" required>
+                        <option value="">Select payment method</option>
+                        <option value="credit-card">Credit Card</option>
+                        <option value="debit-card">Debit Card</option>
+                        <option value="upi">UPI</option>
+                        <option value="cash">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-button">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>VeloRent</h4>
+                <p>Making urban mobility accessible and affordable</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: info@velorent.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to get URL parameters
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const pairs = queryString.split('&');
+            pairs.forEach(pair => {
+                const [key, value] = pair.split('=');
+                params[key] = decodeURIComponent(value);
+            });
+            return params;
+        }
+
+        // Auto-fill bike details in the form
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = getUrlParams();
+
+            if (params.bike) {
+                // Fill bike details in the form
+                document.getElementById('bike').value = params.bike;
+                document.getElementById('price').value = params.price;
+                document.getElementById('features').value = params.features;
+            }
+        });
+
+        // Form Submission Handling
+        document.getElementById('rentalForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // Display confirmation (you can replace this with actual backend submission)
+            alert('Booking Confirmed!\nDetails:\n' + JSON.stringify(data, null, 2));
+
+            // Redirect to a thank you page or home page
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

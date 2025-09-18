@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent - FAQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+        }
+
+        body {
+            line-height: 1.6;
+            background: #f9f9f9;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 7rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .faq-item p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .social-icons a {
+            color: white;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .faq-section {
+                padding-top: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">VeloRent</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="bike.html">Bikes</a>
+            <a href="rentals.html">My Rentals</a>
+            <a href="contact.html">Contact</a>
+            <a href="aboutus.html">About us</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="faq.html">faq</a>
+        </div>
+    </nav>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h3>How do I rent a bike?</h3>
+            <p>To rent a bike, simply visit our <a href="bikes.html">Bikes</a> page, select the bike you want, and click "Rent Now." Follow the instructions to complete your booking.</p>
+        </div>
+        <div class="faq-item">
+            <h3>What documents are required?</h3>
+            <p>You need a valid government-issued ID (Aadhar, Passport, or Driver's License) and a valid driving license to rent a bike.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Can I cancel my booking?</h3>
+            <p>Yes, you can cancel your booking. However, cancellation charges may apply depending on the time of cancellation.</p>
+        </div>
+        <div class="faq-item">
+            <h3>What is the minimum rental period?</h3>
+            <p>The minimum rental period is 1 day.</p>
+        </div>
+        <div class="faq-item">
+            <h3>Do you provide helmets?</h3>
+            <p>Yes, we provide helmets with every rental for your safety.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>VeloRent</h4>
+                <p>Making urban mobility accessible and affordable</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: info@velorent.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
